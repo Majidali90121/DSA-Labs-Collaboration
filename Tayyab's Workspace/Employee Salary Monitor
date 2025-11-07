@@ -1,0 +1,38 @@
+#include<iostream>
+using namespace std;
+
+struct Employee {
+	string name;
+	int ID;
+	double salary;
+};
+
+
+int main() {
+	int N, max, t = 0;
+	cout << "Enter number of employees: "; cin >> N;
+	Employee emp[N];
+	cout << "Enter details for employees: " << endl;
+	for (int i =0; i<N; i++) {
+		cout << "\nEmployee " << i+1 << ": " << endl;
+		cout << "Enter name: "; cin >> emp[i].name;
+		cout << "Enter ID: "; cin >> emp[i].ID;
+		cout << "Enter salary: "; cin >> emp[i].salary;
+	}
+	max = emp[t].salary;
+	for (int j=1; j<N; j++) {
+		if(emp[j].salary > max) {
+			max = emp[j].salary;
+			t = j;
+		}
+	}
+	
+	for (int k =0; k<N;k++) {
+		cout << "\nEmployee " << k+1 << " details: " << endl; 
+		cout << "Name: " << emp[k].name << endl;
+		cout << "ID: " << emp[k].ID << endl;
+		cout << "Salary: " << emp[k].salary << endl;
+	}
+	cout << "\nHighest salary: " << max << endl;
+	cout << "Employee " << emp[t].name << " has the highest salary" << endl;
+}
